@@ -26,7 +26,7 @@
     "dayjs": "^1.11.23",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
-    "next-mdx-remote-client": "^2.1.11",
+    "next-mdx-remote-client": "^3.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-photo-album": "^3.6.2",
