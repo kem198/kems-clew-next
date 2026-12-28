@@ -12,7 +12,8 @@
     "gen:notes:force": "tsx ./scripts/generate-notes-images.ts --force",
     "start": "next start",
     "lint": "eslint",
-    "format": "npx prettier . --write",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
     "test": "echo No tests available.",
     "clean": "rm -rf .next",
     "git:purge-site-content-history": "./scripts/purge-site-content-history.sh"
