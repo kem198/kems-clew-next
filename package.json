@@ -13,6 +13,7 @@
     "start": "next start",
     "lint": "eslint",
     "format": "npx prettier . --write",
+    "format:check": "npx prettier . --check",
     "test": "echo No tests available.",
     "clean": "rm -rf .next",
     "git:purge-site-content-history": "./scripts/purge-site-content-history.sh"
