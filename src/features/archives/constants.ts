@@ -459,6 +459,51 @@ export const WORKS: Partial<Record<ArchiveSlug, ArchiveMetadata>> = {
   "20260919-uchinokofencer": {
     tags: ["fanart"],
   },
+  "20261004-modaneshinka": {
+    tags: ["original"],
+  },
+  "20261008-stamp-modane-promo": {
+    tags: ["original"],
+  },
+  "20261031-modanenuri": {
+    tags: ["original"],
+  },
+  "20261110-swordsman": {
+    tags: ["fanart"],
+  },
+  "20261118-modanev-1": {
+    tags: ["original"],
+  },
+  "20261118-modanev-2": {
+    tags: ["original"],
+  },
+  "20261126-mei-1": {
+    tags: ["original"],
+  },
+  "20261126-mei-2": {
+    tags: ["original"],
+  },
+  "20261129-tokyodome": {
+    tags: ["original"],
+  },
+  "20261207-hbd": {
+    tags: ["original"],
+  },
+  "20261209-modanehamigaki": {
+    tags: ["original"],
+  },
+  "20261214-modanelittlepunk": {
+    tags: ["original"],
+  },
+  "20261215-modanebeach": {
+    tags: ["original"],
+  },
+  "20261222-modanemerryxmas": {
+    tags: ["original"],
+  },
+  "20261225-oc": {
+    tags: ["original"],
+  },
 };
 
 export const WORK_TAGS: {
