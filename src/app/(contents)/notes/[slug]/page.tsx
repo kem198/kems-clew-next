@@ -19,6 +19,7 @@ import { BreadcrumbSegment } from "@/shared/constants/breadcrumbs";
 import { SITE_NAME, SITE_URL } from "@/shared/constants/site";
 import { rehypePrettyCodeOptions } from "@/shared/lib/rehype-pretty-code";
 import { withSiteName } from "@/shared/lib/seo";
+import { YouTubeEmbed } from "@next/third-parties/google";
 import { Metadata } from "next";
 import { evaluate } from "next-mdx-remote-client/rsc";
 import Image from "next/image";
@@ -113,6 +114,7 @@ export default async function NotePage({ params }: NotePageProps) {
       ),
       ImageRow,
       TweetEmbed,
+      YouTubeEmbed,
     },
     options: {
       parseFrontmatter: true,
