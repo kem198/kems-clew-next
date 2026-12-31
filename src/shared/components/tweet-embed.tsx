@@ -23,34 +23,35 @@ declare global {
 
 const WIDGETS_SRC = "https://platform.twitter.com/widgets.js";
 
+let widgetsPromise: Promise<TwitterWidgets> | null = null;
+
 function loadWidgets(): Promise<TwitterWidgets> {
   if (window.twttr) {
     return Promise.resolve(window.twttr.widgets);
   }
 
-  return new Promise((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>(
-      `script[src="${WIDGETS_SRC}"]`,
-    );
-    const script = existing ?? document.createElement("script");
+  widgetsPromise ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
 
     script.addEventListener("load", () => {
       if (window.twttr) {
         resolve(window.twttr.widgets);
       } else {
+        widgetsPromise = null;
         reject(new Error("Twitter widgets failed to load"));
       }
     });
     script.addEventListener("error", () => {
+      widgetsPromise = null;
       reject(new Error("Twitter widgets failed to load"));
     });
 
-    if (!existing) {
-      script.src = WIDGETS_SRC;
-      script.async = true;
-      document.body.appendChild(script);
-    }
+    script.src = WIDGETS_SRC;
+    script.async = true;
+    document.body.appendChild(script);
   });
+
+  return widgetsPromise;
 }
 
 /**
@@ -88,7 +89,7 @@ export function TweetEmbed({ id, className }: TweetEmbedProps) {
   }, [id]);
 
   return (
-    <div ref={containerRef} className={cn("not-prose", className)}>
+    <div key={id} ref={containerRef} className={cn("not-prose", className)}>
       <blockquote className="twitter-tweet">
         <a href={`https://twitter.com/i/status/${id}`}>投稿を開く</a>
       </blockquote>
