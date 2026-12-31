@@ -13,6 +13,7 @@ import { Breadcrumbs } from "@/shared/components/breadcrumbs";
 import { CodeBlock } from "@/shared/components/code-block";
 import { ImageRow } from "@/shared/components/image-row";
 import { NavigationArea } from "@/shared/components/navigation-area";
+import { TweetEmbed } from "@/shared/components/tweet-embed";
 import { ScrollArea } from "@/shared/components/ui/scroll-area";
 import { BreadcrumbSegment } from "@/shared/constants/breadcrumbs";
 import { SITE_NAME, SITE_URL } from "@/shared/constants/site";
@@ -111,6 +112,7 @@ export default async function NotePage({ params }: NotePageProps) {
         <Image src={src ?? ""} alt={alt ?? ""} width={1200} height={1600} />
       ),
       ImageRow,
+      TweetEmbed,
     },
     options: {
       parseFrontmatter: true,
