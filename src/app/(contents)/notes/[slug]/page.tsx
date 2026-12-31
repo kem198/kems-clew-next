@@ -15,6 +15,7 @@ import { ImageRow } from "@/shared/components/image-row";
 import { NavigationArea } from "@/shared/components/navigation-area";
 import { TweetEmbed } from "@/shared/components/tweet-embed";
 import { ScrollArea } from "@/shared/components/ui/scroll-area";
+import { YouTubeEmbed } from "@/shared/components/youtube-embed";
 import { BreadcrumbSegment } from "@/shared/constants/breadcrumbs";
 import { SITE_NAME, SITE_URL } from "@/shared/constants/site";
 import { rehypePrettyCodeOptions } from "@/shared/lib/rehype-pretty-code";
@@ -113,6 +114,7 @@ export default async function NotePage({ params }: NotePageProps) {
       ),
       ImageRow,
       TweetEmbed,
+      YouTubeEmbed,
     },
     options: {
       parseFrontmatter: true,
