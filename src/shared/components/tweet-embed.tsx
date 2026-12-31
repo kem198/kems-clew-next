@@ -73,10 +73,20 @@ export function TweetEmbed({ id, className }: TweetEmbedProps) {
     }
 
     loadWidgets()
-      .then((widgets) => {
-        if (!cancelled) {
-          container.replaceChildren();
-          return widgets.createTweet(id, container);
+      .then(async (widgets) => {
+        if (cancelled) {
+          return;
+        }
+
+        const embedContainer = document.createElement("div");
+        container.appendChild(embedContainer);
+
+        const embedded = await widgets.createTweet(id, embedContainer);
+
+        if (embedded && !cancelled) {
+          container.querySelector(".tweet-fallback")?.remove();
+        } else {
+          embedContainer.remove();
         }
       })
       .catch(() => {
@@ -90,8 +100,14 @@ export function TweetEmbed({ id, className }: TweetEmbedProps) {
 
   return (
     <div key={id} ref={containerRef} className={cn("not-prose", className)}>
-      <blockquote className="twitter-tweet">
-        <a href={`https://twitter.com/i/status/${id}`}>投稿を開く</a>
+      <blockquote className="tweet-fallback">
+        <a
+          href={`https://twitter.com/i/status/${id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          投稿を開く
+        </a>
       </blockquote>
     </div>
   );
