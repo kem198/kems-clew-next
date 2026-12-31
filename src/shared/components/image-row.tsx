@@ -20,13 +20,7 @@ export function ImageRow({ images, className }: ImageRowProps) {
   const isSingle = images.length === 1;
 
   return (
-    <div
-      className={cn(
-        "flex gap-2",
-        isSingle && "max-w-[550px]",
-        className,
-      )}
-    >
+    <div className={cn("flex gap-2", isSingle && "max-w-[550px]", className)}>
       {images.map((src, index) => (
         <div key={index} className="flex-1">
           <Image
